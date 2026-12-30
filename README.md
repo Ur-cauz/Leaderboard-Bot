@@ -1,53 +1,40 @@
 # Leaderboard Bot
 
-A Discord bot that counts messages and announces the most active members every week. It also handles moderation and suggestions, and has a web dashboard. It is made for one server.
+Counts who talks the most in a Discord server and calls out the top ten every Sunday at midnight. First place gets a role, then everyone goes back to zero.
 
-![The dashboard with sample members: a ranking of the week, with Ana in the lead](docs/dashboard.png)
+It handles the everyday moderation too, takes suggestions people can vote on, and has a small web dashboard. One bot looks after one server.
 
-*Sample members, not real ones.*
+![The dashboard, with Ana leading this week](docs/dashboard.png)
 
-## What it does
+(Ana and the others are made up.)
 
-- Posts the top ten every Sunday at midnight, gives the winner a role and starts counting from zero.
-- Takes ideas with `!suggestion` and adds votes to them.
-- Kicks, bans, times out and mutes members, and writes it down in a logs channel. You can only act on people with a lower role than yours.
-- Muting puts someone's roles away and gives them back later, even if the bot restarted in between.
+## Commands
 
-| Command | Who can use it |
+Everyone can use `!help` and `!suggestion <text>`. The rest follow your Discord permissions, and only work on people whose role is below yours.
+
+| Command | Needs |
 |---|---|
-| `!help`, `!suggestion <text>` | Everyone |
 | `!kick @name [reason]` | Kick Members |
 | `!ban @name [reason]`, `!unban <user ID>` | Ban Members |
 | `!timeout @name [minutes] [reason]`, `!untimeout @name` | Moderate Members |
 | `!mute @name [reason]`, `!unmute @name` | Moderate Members |
 | `!clear <1 to 100>` | Manage Messages |
-| `!endweek` posts the leaderboard now and starts again from zero | Administrator |
+| `!endweek` | Administrator |
 
-## Set it up
+`!mute` takes someone's roles away and `!unmute` gives them back, even if the bot restarted in between. `!endweek` posts the leaderboard right now instead of waiting for Sunday.
 
-You need Node.js 20 or newer.
+## Running it
 
-1. Create a bot in the [Discord developer portal](https://discord.com/developers/applications). Under **Bot**, turn on **Server Members Intent** and **Message Content Intent**.
-2. Invite it with permission to manage roles, channels and messages, and to kick, ban and time out members. Put its role above the roles it has to manage.
-3. Then:
+Make a bot in the [Discord developer portal](https://discord.com/developers/applications) and turn on **Server Members Intent** and **Message Content Intent**, both under **Bot**. Invite it with permission to manage roles, channels and messages, and to kick, ban and time out members. Its own role has to sit above the ones it hands out.
+
+With Node.js 20 or newer:
 
 ```bash
 npm install
-cp .env.example .env   # then fill it in
+cp .env.example .env   # fill this in
 npm start
 ```
 
-The dashboard is at `http://localhost:3000`. It stays locked until `DASHBOARD_PASSWORD` has at least 12 characters. If you open it from outside your own network, put it behind HTTPS.
+The dashboard is on `http://localhost:3000`. It won't let anyone in until you set a `DASHBOARD_PASSWORD` of 12 characters or more. Put it behind HTTPS if you want to open it from outside your own network.
 
-Counts and saved roles are kept in the `data` folder.
-
-## Try it without Discord
-
-```bash
-npm test          # permissions, muting, the weekly post and the dashboard's sign-in
-npm run preview   # the dashboard with a made-up server, password "sample-password"
-```
-
-## Licence
-
-[MIT](LICENSE)
+Just want a look? `npm run preview` opens the dashboard with a fake server, no Discord needed. The password is `sample-password`. `npm test` runs the tests.
